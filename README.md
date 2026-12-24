@@ -87,10 +87,10 @@ Le projet est réalisé par un groupe de quatre membres.
 
 | Membre | Responsabilité |
 |---|---|
-| Membre 1 | Authentification et gestion des utilisateurs |
-| Membre 2 | Gestion des produits et du stock |
-| Membre 3 | Gestion du panier et du paiement |
-| Membre 4 | Gestion des commandes et historique |
+| Malak | Authentification et gestion des utilisateurs |
+| Arwa | Gestion des produits et du stock |
+| Salma | Gestion du panier et du paiement |
+| Ikram | Gestion des commandes et historique |
 
 Chaque membre développe son module sur une branche GitHub dédiée. Les différentes fonctionnalités sont ensuite intégrées dans la branche principale de développement.
 
