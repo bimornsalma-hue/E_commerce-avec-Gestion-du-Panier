@@ -32,8 +32,7 @@ Le projet est réalisé dans le cadre du module **Développement Web basé sur J
 - Express.js : création et gestion des API REST.
 
 ### Base de données
-- MongoDB : stockage des données.
-- Mongoose : interaction avec MongoDB.
+- Mysql : stockage des données.
 
 ### Sécurité
 - JWT : authentification et gestion des sessions.
@@ -135,7 +134,7 @@ La sécurité de l'application repose sur :
 
 ### Prérequis
 - Node.js et npm.
-- MongoDB.
+- Xampp.
 - Git.
 - Visual Studio Code.
 
