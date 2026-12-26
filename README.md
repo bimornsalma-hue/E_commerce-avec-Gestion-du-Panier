@@ -1,7 +1,7 @@
 # E_commerce-avec-Gestion-du-Panier
 Projet du développement web en utilisant JavaScript
 
- 1. Présentation du projet
+ ## 1. Présentation du projet
 
 Ce projet consiste à développer une plateforme E-Commerce permettant aux utilisateurs de consulter des produits, de les ajouter à un panier et de passer des commandes en ligne.
 
@@ -9,7 +9,7 @@ L'objectif est de faciliter le processus d'achat grâce à une interface simple 
 
 Le projet est réalisé dans le cadre du module **Développement Web basé sur JavaScript**.
 
- 2. Objectifs du projet
+ ## 2. Objectifs du projet
 
 - Développer une plateforme de vente en ligne.
 - Mettre en place un système d'authentification sécurisé.
@@ -20,7 +20,7 @@ Le projet est réalisé dans le cadre du module **Développement Web basé sur J
 - Appliquer une architecture API REST.
 - Utiliser Git et GitHub pour le travail collaboratif.
 
- 3. Technologies utilisées
+ ## 3. Technologies utilisées
 
 ### Front-end
 - HTML5 : structure des pages.
@@ -32,7 +32,7 @@ Le projet est réalisé dans le cadre du module **Développement Web basé sur J
 - Express.js : création et gestion des API REST.
 
 ### Base de données
-- Mysql : stockage des données.
+- MySQL : stockage des données.
 
 ### Sécurité
 - JWT : authentification et gestion des sessions.
@@ -43,8 +43,9 @@ Le projet est réalisé dans le cadre du module **Développement Web basé sur J
 - Git : gestion des versions.
 - GitHub : collaboration et partage du code.
 - Postman : test des API.
+- XAMPP : exécution du serveur MySQL.
 
- 4. Fonctionnalités principales
+ ## 4. Fonctionnalités principales
 
 ###  Gestion des utilisateurs
 - Inscription (Register).
@@ -59,7 +60,7 @@ Le projet est réalisé dans le cadre du module **Développement Web basé sur J
 - Recherche et filtrage.
 - Ajout de produits.
 - Modification des produits.
-- Suppression des produits.
+- Suppression des produits (administrateur).
 - Gestion des quantités en stock.
 
 ###  Gestion du panier
@@ -91,7 +92,7 @@ Le projet est réalisé par un groupe de quatre membres.
 | Salma | Gestion du panier et du paiement |
 | Ikram | Gestion des commandes et historique |
 
-Chaque membre développe son module sur une branche GitHub dédiée. Les différentes fonctionnalités sont ensuite intégrées dans la branche principale de développement.
+Chaque membre développe son module sur une branche GitHub dédiée. Les fonctionnalités sont ensuite intégrées dans la branche `develop`.
 
 ##  6. Structure du projet
 
@@ -107,28 +108,28 @@ ecommerce/
 │
 ├── backend/
 │   ├── config/
+│   │   └── database.sql
 │   ├── controllers/
 │   ├── models/
 │   ├── routes/
 │   ├── middleware/
 │   ├── utils/
 │   ├── server.js
+│   ├── package.json
 │   └── .env
 │
 ├── .gitignore
-├── README.md
-└── package.json
+└── README.md
 ```
 
 ##  7. Sécurité
 
-La sécurité de l'application repose sur :
-- Le hachage des mots de passe avec bcrypt.
-- L'authentification avec JWT.
-- La validation des données saisies.
-- La protection des routes selon les rôles.
-- La gestion des erreurs HTTP (200, 400, 401, 404, 500).
-- La vérification des quantités disponibles avant la commande.
+- Hachage des mots de passe avec bcrypt.
+- Authentification avec JWT.
+- Validation des données saisies.
+- Protection des routes selon les rôles.
+- Gestion des erreurs HTTP (200, 400, 401, 404, 500).
+- Vérification des quantités disponibles avant la commande.
 
 ##  8. Installation et exécution
 
@@ -138,10 +139,46 @@ La sécurité de l'application repose sur :
 - Git.
 - Visual Studio Code.
 
+### Étapes
+
+1. Cloner le dépôt : `git clone https://github.com/bimornsalma-hue/E_commerce-avec-Gestion-du-Panier`
+2. Démarrer MySQL dans XAMPP.
+3. Importer `backend/config/database.sql`.
+4. Créer le fichier `backend/.env` avec ce contenu :
+
+   ```env
+   PORT=3000
+   DB_HOST=localhost
+   DB_USER=root
+   DB_PASSWORD=
+   DB_NAME=ecommerce
+   JWT_SECRET=
+   ```
+
+5. Installer et lancer le serveur :
+
+   ```bash
+   cd backend
+   npm install
+   node server.js
+   ```
+
+6. Ouvrir `frontend/index.html` avec l'extension Live Server.
+  
+
 ##  9. Travail collaboratif avec GitHub
 
 Le travail est organisé avec les branches suivantes :
 
-- `main` : version stable du projet.
-- `develop` : intégration des fonctionnalités.
-- `
+| Branche | Rôle |
+|---|---|
+| `main` | Version stable |
+| `develop` | Intégration des fonctionnalités |
+| `feature/auth` | Malak |
+| `feature/products` | Arwa |
+| `feature/cart-payment` | Salma |
+| `feature/orders` | Ikram |
+
+Chaque fonctionnalité passe par une pull request vers `develop`,
+relue par un autre membre. Après les tests, `develop` est
+fusionnée dans `main`.
