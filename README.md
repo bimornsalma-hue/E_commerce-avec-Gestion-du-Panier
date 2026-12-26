@@ -25,6 +25,7 @@ Le projet est réalisé dans le cadre du module **Développement Web basé sur J
 ### Front-end
 - HTML5 : structure des pages.
 - CSS3 : design et mise en forme.
+- Bootstrap 5 : composants et mise en page responsive.
 - JavaScript (ES6+) : interactions et fonctionnalités dynamiques.
 
 ### Back-end
