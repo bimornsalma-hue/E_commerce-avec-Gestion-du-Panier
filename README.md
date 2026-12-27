@@ -110,6 +110,7 @@ ecommerce/
 ├── backend/
 │   ├── config/
 │   │   └── database.sql
+│   │   └── database.js
 │   ├── controllers/
 │   ├── models/
 │   ├── routes/
