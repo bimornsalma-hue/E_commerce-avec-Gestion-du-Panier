@@ -14,7 +14,19 @@ app.get('/api/health', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
-// Chaque membre ajoutera ses routes ici
+// Chaque membre ajoutera ses routes ici avant le app.use('/api', ...) !!!!!
+//SALMA
+const auth = require('./middleware/authTemp'); // temporaire, avant le JWT
+app.use('/api/cart', auth, require('./routes/cart'));
+app.use('/api/payment', auth, require('./routes/payment'));
+//MALAK
+
+
+//IKRAM
+
+
+//ARWA
+
 
 app.use('/api', (req, res) => res.status(404).json({ message: 'Route introuvable' }));
 
