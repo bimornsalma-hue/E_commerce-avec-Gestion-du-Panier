@@ -1,4 +1,4 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config();
 const express = require('express');
 const db = require('./config/database');
@@ -15,7 +15,8 @@ app.get('/api/health', async (req, res, next) => {
 });
 
 // Chaque membre ajoutera ses routes ici
-
+app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api', (req, res) => res.status(404).json({ message: 'Route introuvable' }));
 
 app.use((err, req, res, next) => {
