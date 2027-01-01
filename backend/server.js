@@ -23,7 +23,7 @@ app.use('/api/payment', auth, require('./routes/payment'));
 
 
 //IKRAM
-
+app.use('/api/orders', require('./routes/orders'));
 
 //ARWA
 
