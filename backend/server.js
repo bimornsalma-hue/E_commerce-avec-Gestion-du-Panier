@@ -14,7 +14,11 @@ app.get('/api/health', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
-// Chaque membre ajoutera ses routes ici
+
+
+app.use('/api/orders', require('./routes/orders'));
+
+
 
 app.use('/api', (req, res) => res.status(404).json({ message: 'Route introuvable' }));
 
@@ -26,3 +30,4 @@ app.use((err, req, res, next) => {
 
 const port = process.env.PORT || 3000;
 app.listen(port, () => console.log(`Serveur sur http://localhost:${port}`));
+
