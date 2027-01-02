@@ -13,7 +13,7 @@ function getInitials(name = '') {
 }
 
 function safeRedirect(target, fallback = 'index.html') {
-  const allowed = ['index.html', 'profil.html'];
+  const allowed = ['index.html', 'profil.html', 'commandes.html', 'admin-produits.html', 'pages/panier.html'];
   return allowed.includes(target) ? target : fallback;
 }
 
@@ -175,7 +175,7 @@ onSubmit('loginForm', 'Connexion...', async (values) => {
   const { token, user } = await apiAuth('/login', 'POST', values);
   saveSession(token, user);
 
-  const destination = redirectParam ? safeRedirect(redirectParam) : 'profil.html';
+  const destination = redirectParam ? safeRedirect(redirectParam) : 'index.html';
 
   window.location.href = destination;
 });
