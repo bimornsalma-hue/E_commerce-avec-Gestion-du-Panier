@@ -1,4 +1,4 @@
-const path = require('path');
+﻿const path = require('path');
 require('dotenv').config();
 const express = require('express');
 const db = require('./config/database');
@@ -19,15 +19,14 @@ app.get('/api/health', async (req, res, next) => {
 const auth = require('./middleware/authTemp'); // temporaire, avant le JWT
 app.use('/api/cart', auth, require('./routes/cart'));
 app.use('/api/payment', auth, require('./routes/payment'));
-//MALAK
 
+//MALAK
+app.use('/api/auth', require('./routes/authRoutes'));
 
 //IKRAM
 app.use('/api/orders', require('./routes/orders'));
 
 //ARWA
-
-
 app.use('/api', (req, res) => res.status(404).json({ message: 'Route introuvable' }));
 
 app.use((err, req, res, next) => {
