@@ -1,36 +1,54 @@
-const bouton = document.getElementById('confirmer');
-
-async function recapitulatif() {
-  try {
-    const { items, total } = await api('/api/cart');
-    const recap = document.getElementById('recap');
-    recap.replaceChildren();
-    for (const i of items) {
-      const li = document.createElement('li');
-      li.className = 'list-group-item px-0';
-      li.textContent = `${i.name} × ${i.quantity} : ${(i.price * i.quantity).toFixed(2)} DH`;
-      recap.append(li);
+(() => {
+    const esc = (t) => window.Layout?.escapeHtml?.(t) ?? String(t ?? '');
+  
+    if (!window.Auth?.isLoggedIn?.()) {
+      window.location.href = '../connexion.html?reason=cart&redirect=index.html';
+      return;
     }
-    document.getElementById('total').textContent = total;
-    bouton.disabled = items.length === 0;
-    if (!items.length) afficher('Votre panier est vide');
-  } catch (e) { afficher(e.message); }
-}
-
-document.getElementById('formulaire').addEventListener('submit', async (event) => {
-  event.preventDefault();
-  bouton.disabled = true;
-  try {
-    const data = await api('/api/payment', 'POST', {
-      address: document.getElementById('address').value,
-      method: document.getElementById('method').value,
-      simulateFailure: document.getElementById('echec').checked
+  
+    async function chargerResume() {
+      try {
+        const data = await api('/api/cart');
+        const items = data.items || [];
+        if (!items.length) {
+          afficher('Votre panier est vide. Ajoutez un produit avant de payer.', 'warning');
+          document.getElementById('payBtn').disabled = true;
+          return;
+        }
+        document.getElementById('summaryItems').innerHTML = items.map((i) => `
+          <div class="d-flex justify-content-between align-items-center small">
+            <span>${esc(i.name)} × ${i.quantity}</span>
+            <strong>${formatPrice(Number(i.price) * Number(i.quantity))}</strong>
+          </div>
+        `).join('');
+        document.getElementById('summaryTotal').textContent = formatPrice(data.total);
+      } catch (e) {
+        afficher(e.message, 'danger');
+      }
+    }
+  
+    document.getElementById('paymentForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('payBtn');
+      const address = document.getElementById('address').value.trim();
+      const method = document.querySelector('input[name="method"]:checked')?.value;
+      const simulateFailure = document.getElementById('simulateFailure').checked;
+  
+      btn.disabled = true;
+      try {
+        const res = await api('/api/payment', 'POST', { address, method, simulateFailure });
+        document.getElementById('paymentLayout').classList.add('d-none');
+        document.getElementById('message').classList.add('d-none');
+        document.getElementById('orderSuccess').classList.remove('d-none');
+        document.getElementById('successOrderId').textContent = `#${res.orderId}`;
+        document.getElementById('successOrderTotal').textContent = formatPrice(res.total);
+        window.Layout?.refreshCartBadge?.();
+      } catch (err) {
+        afficher(err.message, 'danger');
+        btn.disabled = false;
+      }
     });
-    afficher(`Commande n° ${data.orderId} confirmée : ${data.total} DH`, 'success');
-  } catch (e) {
-    afficher(e.message);
-    bouton.disabled = false;
-  }
-});
-
-recapitulatif();
+  
+    chargerResume();
+  })();
+  

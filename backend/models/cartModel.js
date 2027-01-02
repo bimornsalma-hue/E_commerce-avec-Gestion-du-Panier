@@ -3,7 +3,7 @@ const JOINTURE = 'cart_items c JOIN carts k ON k.id = c.cart_id';
 
 exports.getItems = async (userId) => {
   const [rows] = await db.query(
-    `SELECT p.id AS productId, p.name, p.price, p.stock, c.quantity
+    `SELECT p.id AS productId, p.name, p.price, p.stock, p.image_url, c.quantity
      FROM ${JOINTURE} JOIN products p ON p.id = c.product_id
      WHERE k.user_id = ?`, [userId]);
   return rows;
